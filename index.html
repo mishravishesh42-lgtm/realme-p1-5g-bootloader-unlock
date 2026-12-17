@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Realme P1 5G — Bootloader Unlock Guide (Hinglish)</title>
+<meta name="description" content="Realme P1 5G (RMX3870) ka bootloader unlock karne ka poora Hinglish guide — step by step.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#faf7f5; --bg-2:#f3ede8; --surface:#ffffff;
+    --border:rgba(40,30,25,0.12); --border-strong:rgba(40,30,25,0.22);
+    --text:#241d1a; --text-dim:#6b5d55;
+    --accent:#c2410c; --accent-dim:#fdece4;
+    --sage:#4d7c0f; --sage-dim:#eef4e3;
+    --amber:#b45309; --amber-dim:#fdf1dd;
+    --code-bg:#241d1a; --code-text:#f5ede6;
+    --shadow:0 1px 2px rgba(40,30,25,.05),0 8px 24px -12px rgba(40,30,25,.18);
+    --font-display:'Instrument Serif',Georgia,'Times New Roman',serif;
+    --font-body:'IBM Plex Sans',-apple-system,'Segoe UI',sans-serif;
+    --font-mono:'JetBrains Mono',ui-monospace,'Courier New',monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#161211; --bg-2:#1d1817; --surface:#221c1a;
+      --border:rgba(255,240,230,0.10); --border-strong:rgba(255,240,230,0.20);
+      --text:#f2e9e3; --text-dim:#a89a92;
+      --accent:#f97d4a; --accent-dim:#3a231a;
+      --sage:#a3d16a; --sage-dim:#232d18;
+      --amber:#f0b356; --amber-dim:#33260f;
+      --code-bg:#100d0c; --code-text:#efe4dc;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px -14px rgba(0,0,0,.7);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1000px 520px at 82% -12%, var(--accent-dim) 0%, transparent 62%),
+      radial-gradient(760px 420px at -8% 8%, var(--sage-dim) 0%, transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font-family:var(--font-body);
+    font-size:17px;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:900px;margin:0 auto;padding:0 22px 90px}
+
+  header.hero{padding:64px 0 34px;border-bottom:1px solid var(--border);margin-bottom:42px}
+  .eyebrow{
+    font-family:var(--font-mono);font-size:11.5px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--accent);
+    display:flex;align-items:center;gap:9px;margin-bottom:18px;
+  }
+  .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--accent-dim)}
+  h1{
+    font-family:var(--font-display);font-weight:400;
+    font-size:clamp(36px,6vw,58px);line-height:1.06;
+    letter-spacing:-.015em;margin:0 0 16px;
+  }
+  h1 em{font-style:italic;color:var(--accent)}
+  .lede{font-size:18px;color:var(--text-dim);max-width:62ch;margin:0 0 26px}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;font-family:var(--font-mono);font-size:11.5px}
+  .chip{padding:5px 11px;border-radius:999px;border:1px solid var(--border-strong);color:var(--text-dim);background:var(--surface)}
+  .chip b{color:var(--text);font-weight:600}
+
+  section{margin:0 0 46px}
+  .section-label{
+    font-family:var(--font-mono);font-size:11px;letter-spacing:.15em;
+    text-transform:uppercase;color:var(--text-dim);
+    display:flex;align-items:center;gap:10px;margin:0 0 18px;
+  }
+  .section-label::after{content:"";flex:1;height:1px;background:var(--border)}
+  h2{font-family:var(--font-display);font-weight:400;font-size:clamp(26px,3.4vw,34px);line-height:1.15;margin:0 0 18px}
+
+  .callout{
+    border:1px solid var(--border-strong);border-left:3px solid var(--amber);
+    background:var(--amber-dim);border-radius:0 12px 12px 0;
+    padding:18px 20px;margin:0 0 22px;
+  }
+  .callout strong{
+    display:block;font-family:var(--font-mono);font-size:11.5px;
+    letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:6px;
+  }
+  .callout p{margin:0;font-size:16px;color:var(--text)}
+  .callout.safe{border-left-color:var(--sage);background:var(--sage-dim)}
+  .callout.safe strong{color:var(--sage)}
+
+  .steps{list-style:none;margin:0;padding:0;counter-reset:step}
+  .step{position:relative;padding:0 0 26px 60px;counter-increment:step}
+  .step:not(:last-child)::before{
+    content:"";position:absolute;left:17px;top:38px;bottom:0;width:1px;
+    background:linear-gradient(var(--border-strong),var(--border));
+  }
+  .step::after{
+    content:counter(step);position:absolute;left:0;top:0;
+    width:36px;height:36px;border-radius:11px;display:grid;place-items:center;
+    font-family:var(--font-mono);font-size:14px;font-weight:600;
+    color:var(--accent);background:var(--accent-dim);border:1px solid var(--border-strong);
+  }
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px 22px;box-shadow:var(--shadow)}
+  .card h3{font-size:17.5px;font-weight:600;margin:0 0 8px;letter-spacing:-.01em}
+  .card p{margin:0 0 12px;color:var(--text-dim);font-size:15.5px}
+  .card p:last-child{margin-bottom:0}
+  .card ul{margin:0 0 12px;padding-left:20px;color:var(--text-dim);font-size:15.5px}
+  .card li{margin-bottom:6px}
+  .hint{font-family:var(--font-mono);font-size:12.5px;color:var(--text-dim)}
+
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(194,65,12,.3)}
+  a:hover{border-bottom-color:var(--accent)}
+  .links{display:flex;flex-direction:column;gap:8px}
+  .dl{
+    display:flex;align-items:flex-start;gap:9px;
+    font-family:var(--font-mono);font-size:13px;
+    background:var(--bg-2);border:1px solid var(--border-strong);
+    border-radius:9px;padding:9px 13px;color:var(--text);
+    word-break:break-all;line-height:1.5;
+  }
+  .dl:hover{border-color:var(--accent);color:var(--accent)}
+  .dl span{color:var(--accent);font-weight:600;flex-shrink:0}
+  .dl small{display:block;font-family:var(--font-body);font-size:12px;color:var(--text-dim);margin-top:2px}
+  .linkrow{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}
+  .linkrow .dl{flex:1 1 220px;min-width:0}
+  .copy{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    font-family:var(--font-mono);font-size:12px;font-weight:600;
+    letter-spacing:.02em;white-space:nowrap;cursor:pointer;
+    padding:9px 14px;border-radius:9px;
+    border:1px solid var(--border-strong);
+    background:var(--accent-dim);color:var(--accent);
+    transition:background .15s,border-color .15s,color .15s;
+  }
+  .copy:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+  .copy:active{transform:translateY(1px)}
+  .copy.done{background:var(--sage-dim);border-color:var(--sage);color:var(--sage)}
+  .copy svg{width:13px;height:13px;flex-shrink:0}
+
+  .big-title{
+    font-family:var(--font-display);font-weight:400;
+    font-size:clamp(46px,11vw,92px);line-height:1.02;
+    letter-spacing:-.02em;text-transform:uppercase;
+    margin:8px 0 4px;color:var(--text);
+  }
+  pre{
+    margin:0 0 12px;background:var(--code-bg);color:var(--code-text);
+    border-radius:11px;padding:15px 17px;overflow-x:auto;
+    font-family:var(--font-mono);font-size:13.5px;line-height:1.75;
+  }
+  pre:last-child{margin-bottom:0}
+  pre .c{color:#a89a92}
+  code.inline{
+    font-family:var(--font-mono);font-size:.9em;background:var(--bg-2);
+    border:1px solid var(--border);border-radius:5px;padding:1.5px 6px;
+  }
+
+  .flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:6px}
+  .flow div{
+    background:var(--surface);border:1px solid var(--border);border-radius:11px;
+    padding:12px 14px;font-family:var(--font-mono);font-size:12px;color:var(--text-dim);
+  }
+  .flow div b{display:block;color:var(--text);font-size:12.5px;margin-bottom:3px}
+
+  table{width:100%;border-collapse:collapse;font-size:14.5px;margin:0}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+  th{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);font-weight:600}
+  td:first-child{font-family:var(--font-mono);font-size:13px;white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  .tbl-wrap{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow-x:auto;box-shadow:var(--shadow)}
+
+  footer{
+    border-top:1px solid var(--border);padding-top:24px;margin-top:10px;
+    font-size:14px;color:var(--text-dim);
+    display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;
+    font-family:var(--font-mono);
+  }
+
+  @media (max-width:600px){
+    body{font-size:16px}
+    header.hero{padding:42px 0 26px}
+    .step{padding-left:48px}
+    .step::after{width:30px;height:30px;font-size:12.5px;border-radius:9px}
+    .step:not(:last-child)::before{left:14px}
+    .card{padding:16px 17px}
+    pre{font-size:12.5px;padding:13px 14px}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .step,.card,.callout{animation:fadeUp .5s ease both}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">Device Guide &middot; RMX3870</div>
+    <h1>Realme P1 5G<br><em>Bootloader Unlock</em></h1>
+    <p class="lede">Poora tarika Hinglish me — rollback firmware, temporary root, patched <code class="inline">lk</code> partition flash, aur aakhri me doosre phone se OTG ke zariye <code class="inline">fastboot flashing unlock</code>.</p>
+    <div class="meta">
+      <span class="chip"><b>Level</b> Advanced</span>
+      <span class="chip"><b>Steps</b> 9</span>
+      <span class="chip"><b>Chahiye</b> Doosra phone + OTG cable</span>
+      <span class="chip"><b>Data</b> Poora wipe hoga</span>
+    </div>
+  </header>
+
+  <div class="callout">
+    <strong>Shuru karne se pehle padh lo</strong>
+    <p>Unlock karne se phone ka poora data delete ho jayega aur warranty khatam ho jayegi. Galat partition par likhne se phone hard-brick ho sakta hai. Battery 60%+ rakho, aur steps isi order me karo — koi step skip mat karo.</p>
+  </div>
+
+  <section>
+    <div class="section-label">Overview</div>
+    <h2>Kya karna hai</h2>
+    <div class="flow">
+      <div><b>01 &middot; Rollback</b>Purana C.11 firmware flash karo</div>
+      <div><b>02 &middot; Temp root</b>KernelSU + MT Manager</div>
+      <div><b>03 &middot; Patch</b>lk_a aur lk_b par patched image</div>
+      <div><b>04 &middot; Unlock</b>Doosre phone se ADB command</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-label">Zaroori files</div>
+    <h2>Download links</h2>
+    <h2 class="big-title">REALME UI 6</h2>
+
+  </section>
+
+  <section>
+    <div class="section-label">Step by step</div>
+    <h2>Poora guide</h2>
+
+    <ol class="steps">
+
+      <li class="step">
+        <div class="card">
+          <h3>Pehle is version par rollback karo</h3>
+          <p>RMX3870 ka rollback package download karke install karo — version <code class="inline">11_C_OTA_1480</code>. Ye step zaroori hai, kyunki naye patch par ye tarika kaam nahi karta.</p>
+          <div class="links">
+            <div class="linkrow">
+              <a class="dl" href="https://download.c.realme.com/flash/Rollbackpack/RMX3870/861_sign_RMX3870_11_C_OTA_1480_all_4fZJSM_00011011.zip" target="_blank" rel="noopener"><span>&darr;</span>861_sign_RMX3870_11_C_OTA_1480_all_4fZJSM_00011011.zip</a>
+              <button class="copy" type="button" data-copy="https://download.c.realme.com/flash/Rollbackpack/RMX3870/861_sign_RMX3870_11_C_OTA_1480_all_4fZJSM_00011011.zip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">Copy link</span></button>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <li class="step">
+        <div class="card">
+          <h3>Materials download karo aur extract karo</h3>
+          <p>Materials ka archive download karo aur extract kar lo. Usme se <code class="inline">lk-patched-signed.img</code> file chahiye hogi.</p>
+          <p>Us <b>img file</b> ko internal storage me paste kar do — yaani <code class="inline">/storage/emulated/0</code>.</p>
+        </div>
+      </li>
+
+      <li class="step">
+        <div class="card">
+          <h3>MATERIAL REQUIRED</h3>
+          <div class="links">
+            <div class="linkrow">
+              <a class="dl" href="https://t.me/c/5874266912/1466" target="_blank" rel="noopener"><span>&darr;</span>https://t.me/c/5874266912/1466</a>
+              <button class="copy" type="button" data-copy="https://t.me/c/5874266912/1466"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span class="copy-label">Copy link</span></button>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <li class="step">
+        <div class="card">
+          <h3>KernelSU + Root My Android se root lo</h3>
+          <p>Pehle <b>KernelSU (KSU)</b> Manager APK aur <b>Root My Android</b> APK — dono install karo.</p>
+          <p>Ab <b>Root My Android</b> app kholo aur usme <b>blue button</b> dabao. Root mil jayega.</p>
+          <p>Uske baad <b>KernelSU Manager</b> kholo → <b>Superuser</b> tab → list me <b>MT Manager</b> ko <b>Grant / Allow</b> kar do. Iske baad hi MT Manager ko root access milega.</p>
+        </div>
+      </li>
+
+      <li class="step">
+        <div class="card">
+          <h3>MT Manager me terminal kholo</h3>
+          <p>Upar right side me three-dot menu dabao, terminal open karo, jo plugin maange wo download karke install kar lo — aapko CLI mil jayegi.</p>
+          <p>Ab <code class="inline">su</code> command chalao. Prompt <code class="inline">#</code> me badal jaye to root mil gaya.</p>
+          <pre>su</pre>
+        </div>
+      </li>
+
+      <li class="step">
+        <div class="card">
+          <h3>Patched image dono slots me flash karo</h3>
+          <p>Ye do commands ek-ek karke chalao:</p>
+          <pre>dd if=/sdcard/lk-patched-signed.img of=/dev/block/by-name/lk_a</pre>
+          <pre>dd if=/sdcard/lk-patched-signed.img of=/dev/block/by-name/lk_b</pre>
+          <p class="hint">Dono slots me likhna zaroori hai — warna phone doosre slot se boot karke purana lk utha lega.</p>
+        </div>
+      </li>
+
+      <li class="step">
+        <div class="card">
+          <h3>Sync chalao</h3>
+          <pre>sync</pre>
+          <p class="hint">Sync poora hone se pehle phone reboot mat karo.</p>
+        </div>
+      </li>
+
+      <li class="step">
+        <div class="card">
+          <h3>Developer options on karo</h3>
+          <p>Settings me Developer options kholo aur do cheezein on karo:</p>
+          <ul>
+            <li><b>OEM unlocking</b></li>
+            <li><b>USB debugging</b></li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="step">
+        <div class="card">
+          <h3>Doosre phone se OTG ke zariye unlock karo</h3>
+          <p>Doosre Android phone me <b>Bugjaeger</b> install karo aur Realme P1 5G ko OTG cable se us phone se jodo.</p>
+          <p>Realme par aane wala <b>&ldquo;Allow USB debugging&rdquo;</b> popup <b>Allow</b> karo.</p>
+          <p>Ab Bugjaeger me flash icon (bijli wala symbol) dabao aur commands isi order me bhejo:</p>
+          <pre>adb reboot bootloader</pre>
+          <pre>fastboot flashing unlock</pre>
+          <p>Realme P1 5G par <b>Volume Up</b> dabao, phir ye command bhejo:</p>
+          <pre>fastboot reboot</pre>
+          <p>Bas — bootloader unlock ho gaya.</p>
+          <div class="links">
+            <a class="dl" href="https://play.google.com/store/apps/details?id=eu.sisik.hackendebug" target="_blank" rel="noopener"><span>&rarr;</span>Bugjaeger — Google Play</a>
+          </div>
+        </div>
+      </li>
+
+    </ol>
+  </section>
+
+  <section>
+    <div class="section-label">Ek jagah commands</div>
+    <h2>Saari commands</h2>
+    <div class="card">
+      <pre><span class="c"># phone par, root ke saath (MT Manager terminal)</span>
+dd if=/sdcard/lk-patched-signed.img of=/dev/block/by-name/lk_a
+dd if=/sdcard/lk-patched-signed.img of=/dev/block/by-name/lk_b
+sync
+
+<span class="c"># doosre phone se (Bugjaeger)</span>
+adb reboot bootloader
+fastboot flashing unlock
+<span class="c"># Realme P1 5G par Volume Up dabao</span>
+fastboot reboot</pre>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-label">Dhyan rakhne wali baatein</div>
+    <h2>Kya galti mat karna</h2>
+    <div class="card">
+      <ul>
+        <li>Galat model ka firmware flash karna — sirf RMX3870 ka package use karo.</li>
+        <li>Sirf ek slot me <code class="inline">dd</code> karke reboot kar dena — dono slots zaroori hain.</li>
+        <li><code class="inline">sync</code> se pehle reboot karna.</li>
+        <li>Battery 60% se kam ho to shuru hi mat karo.</li>
+        <li>Data ka backup pehle le lo — unlock par sab kuch chala jayega.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <span>Realme P1 5G (RMX3870) &middot; Bootloader Unlock</span>
+    <span>Apne risk par karo</span>
+  </footer>
+
+</div>
+<script>
+  document.querySelectorAll('.copy[data-copy]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var url = btn.getAttribute('data-copy');
+      var label = btn.querySelector('.copy-label');
+      var done = function () {
+        btn.classList.add('done');
+        label.textContent = 'Copied!';
+        setTimeout(function () {
+          btn.classList.remove('done');
+          label.textContent = 'Copy link';
+        }, 1600);
+      };
+      var fallback = function () {
+        var ta = document.createElement('textarea');
+        ta.value = url;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(ta);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done).catch(fallback);
+      } else {
+        fallback();
+      }
+    });
+  });
+</script>
+</body>
+</html>
